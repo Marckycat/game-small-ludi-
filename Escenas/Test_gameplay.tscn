@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bc7jx4mtxw6si" path="res://Escenas/MenuPause.tscn" id="2_n3j30"]
 [ext_resource type="Texture2D" uid="uid://bsukmlwqsngsh" path="res://icon.svg" id="4_7tuo2"]
 [ext_resource type="Script" uid="uid://bt1fd2ojbkhjn" path="res://Scripts/CartaData.gd" id="4_esatg"]
+[ext_resource type="Texture2D" uid="uid://blken40pdn0tp" path="res://Assets/Sprites/char_shielded_static_up.png" id="6_fmup3"]
 
 [sub_resource type="Resource" id="Resource_7tuo2"]
 script = ExtResource("4_esatg")
@@ -30,7 +31,11 @@ size = Vector2(222, 242.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(377, 329)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_fmup3"]
+
 [node name="Test_gameplay" type="Node2D" unique_id=431069004]
+
+[node name="Manager" type="Node" parent="." unique_id=1454638390]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=761567368]
 
@@ -85,14 +90,14 @@ mensaje_label = NodePath("../CanvasLayer/AVISO")
 mazo_datos = Array[ExtResource("4_esatg")]([SubResource("Resource_7tuo2"), SubResource("Resource_esatg"), SubResource("Resource_fmup3")])
 
 [node name="Mazo" type="Marker2D" parent="." unique_id=158885100]
-position = Vector2(995, 1067)
+position = Vector2(1015, 1622)
 
 [node name="Sprite2D" type="Sprite2D" parent="Mazo" unique_id=2104904724]
 position = Vector2(6, -1)
 texture = ExtResource("4_7tuo2")
 
 [node name="ZonaDescarte" type="Area2D" parent="." unique_id=1740961862]
-position = Vector2(951, 217)
+position = Vector2(957, 96)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaDescarte" unique_id=1199466609]
 position = Vector2(0, 5)
@@ -107,3 +112,15 @@ position = Vector2(518, 944)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaJuego" unique_id=1733281033]
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_riqys")
+
+[node name="Heroe" type="CharacterBody2D" parent="." unique_id=210805261]
+position = Vector2(517, 945)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heroe" unique_id=660470851]
+visible = false
+shape = SubResource("CircleShape2D_fmup3")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Heroe" unique_id=1826785530]
+scale = Vector2(5, 5)
+texture = ExtResource("6_fmup3")
