@@ -1,11 +1,38 @@
 [gd_scene format=3 uid="uid://cypjfggj3iyct"]
 
 [ext_resource type="PackedScene" uid="uid://xcg445254h8b" path="res://Assets/Prefabs/prueba_carta.tscn" id="1_n3j30"]
+[ext_resource type="Script" uid="uid://da17m4yjr5eqt" path="res://Scripts/HeroeManager.gd" id="2_2bar2"]
 [ext_resource type="Script" uid="uid://b0kptk3yamqm0" path="res://Scripts/Mano.gd" id="2_2cku3"]
 [ext_resource type="PackedScene" uid="uid://bc7jx4mtxw6si" path="res://Escenas/MenuPause.tscn" id="2_n3j30"]
 [ext_resource type="Texture2D" uid="uid://bsukmlwqsngsh" path="res://icon.svg" id="4_7tuo2"]
 [ext_resource type="Script" uid="uid://bt1fd2ojbkhjn" path="res://Scripts/CartaData.gd" id="4_esatg"]
 [ext_resource type="Texture2D" uid="uid://blken40pdn0tp" path="res://Assets/Sprites/char_shielded_static_up.png" id="6_fmup3"]
+[ext_resource type="Script" uid="uid://5sj0vi611cgq" path="res://Scripts/HeroeData.gd" id="7_2bar2"]
+[ext_resource type="Script" uid="uid://cx25c4hsqgd0x" path="res://Scripts/CharacterData.gd" id="8_76mq3"]
+
+[sub_resource type="Resource" id="Resource_2h1ni"]
+script = ExtResource("8_76mq3")
+metadata/_custom_type_script = "uid://cx25c4hsqgd0x"
+
+[sub_resource type="Resource" id="Resource_2bar2"]
+script = ExtResource("8_76mq3")
+metadata/_custom_type_script = "uid://cx25c4hsqgd0x"
+
+[sub_resource type="Resource" id="Resource_76mq3"]
+script = ExtResource("8_76mq3")
+metadata/_custom_type_script = "uid://cx25c4hsqgd0x"
+
+[sub_resource type="Resource" id="Resource_g4nss"]
+script = ExtResource("8_76mq3")
+metadata/_custom_type_script = "uid://cx25c4hsqgd0x"
+
+[sub_resource type="Resource" id="Resource_h0oqi"]
+resource_name = "Guerrero"
+script = ExtResource("7_2bar2")
+nombre = "Heroe1"
+textura = ExtResource("6_fmup3")
+stats = Array[ExtResource("8_76mq3")]([SubResource("Resource_2h1ni"), SubResource("Resource_2bar2"), SubResource("Resource_76mq3"), SubResource("Resource_g4nss")])
+metadata/_custom_type_script = "uid://5sj0vi611cgq"
 
 [sub_resource type="Resource" id="Resource_7tuo2"]
 script = ExtResource("4_esatg")
@@ -31,11 +58,11 @@ size = Vector2(222, 242.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(377, 329)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_fmup3"]
-
 [node name="Test_gameplay" type="Node2D" unique_id=431069004]
 
-[node name="Manager" type="Node" parent="." unique_id=1454638390]
+[node name="HeroeManager" type="Node" parent="." unique_id=1454638390]
+script = ExtResource("2_2bar2")
+datos = Array[ExtResource("7_2bar2")]([SubResource("Resource_h0oqi")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=761567368]
 
@@ -112,15 +139,3 @@ position = Vector2(518, 944)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaJuego" unique_id=1733281033]
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_riqys")
-
-[node name="Heroe" type="CharacterBody2D" parent="." unique_id=210805261]
-position = Vector2(517, 945)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heroe" unique_id=660470851]
-visible = false
-shape = SubResource("CircleShape2D_fmup3")
-disabled = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Heroe" unique_id=1826785530]
-scale = Vector2(5, 5)
-texture = ExtResource("6_fmup3")
