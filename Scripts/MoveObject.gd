@@ -6,7 +6,6 @@ var offset := Vector2.ZERO
 var tween: Tween
 var datos: CartaData
 
-
 func mover_a(pos: Vector2, rot: float = 0.0, dur: float = 0.2):
 	if tween:
 		tween.kill()
@@ -45,3 +44,5 @@ func configurar(d: CartaData):
 		$Sprite2D.texture = d.textura
 	$Sprite2D.modulate = d.color()
 	$EfectoCarta.text = d.texto_efecto()
+	
+	

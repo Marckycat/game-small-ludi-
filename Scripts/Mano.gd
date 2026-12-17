@@ -82,7 +82,6 @@ func soltar_carta(carta):
 		return
 	acomodar()
 
-
 func descartar(carta):
 	cartas.erase(carta)
 	carta.input_pickable = false
