@@ -2,15 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://bsukmlwqsngsh" path="res://icon.svg" id="1_c0lfe"]
 [ext_resource type="Script" uid="uid://4ib7ouhsob6y" path="res://Scripts/Enemy.gd" id="2_ewhfo"]
-[ext_resource type="Script" uid="uid://be8q00k0b1lxm" path="res://Scripts/Stats.gd" id="2_jcdnl"]
-
-[sub_resource type="Resource" id="Resource_ewhfo"]
-script = ExtResource("2_jcdnl")
-metadata/_custom_type_script = "uid://be8q00k0b1lxm"
+[ext_resource type="Resource" uid="uid://b5eeks75rlhg8" path="res://Resources/enemy_stats.tres" id="3_ewhfo"]
 
 [node name="EnemyPrueba" type="Sprite2D" unique_id=146927449]
 modulate = Color(1, 0.31764707, 0.25490198, 1)
 self_modulate = Color(1, 1, 0.23921569, 1)
 texture = ExtResource("1_c0lfe")
 script = ExtResource("2_ewhfo")
-stats = SubResource("Resource_ewhfo")
+stats = ExtResource("3_ewhfo")
